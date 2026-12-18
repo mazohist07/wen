@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сага о Винланде — сюжет и персонажи</title>
+<style>
+  :root{
+    --wheat:#f2c94c; --wheat-light:#f7e8b0; --gold:#c9922a;
+    --grass:#6b8e4e; --grass-dark:#3f6b34;
+    --sky:#a9c9dd; --dawn:#f2c9b0;
+    --ink:#3a2e1a; --ink-soft:#6b5a3e; --paper:#faf3dc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"PT Sans",Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25}
+  a{color:var(--grass-dark)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  /* Шапка */
+  header{background:var(--grass-dark);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(58,46,26,.25)}
+  .nav{display:flex;align-items:center;gap:24px;padding:12px 20px;max-width:1000px;margin:0 auto;flex-wrap:wrap}
+  .logo{font-family:Georgia,serif;font-size:20px;font-weight:bold;color:var(--wheat-light);text-decoration:none;margin-right:auto}
+  nav a{color:#f4ecd7;text-decoration:none;padding:6px 4px;border-bottom:2px solid transparent}
+  nav a:hover,nav a:focus{color:var(--wheat);border-bottom-color:var(--wheat)}
+  a:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
+
+  .banner{
+    width:100%;aspect-ratio:21/8;min-height:180px;
+    background:
+      linear-gradient(160deg,rgba(58,46,26,.28),rgba(58,46,26,.05) 55%),
+      url("https://avatars.mds.yandex.net/i?id=fbade45de805004da5327ea2526a8d85bb91b81b-13059231-images-thumbs&n=13") center/cover no-repeat,
+      linear-gradient(160deg,var(--sky) 0%,var(--dawn) 40%,var(--wheat-light) 70%,var(--wheat) 100%);
+  }
+
+  .hero{background:linear-gradient(180deg,var(--wheat) 0%,var(--wheat-light) 45%,var(--paper) 100%);padding:70px 0 60px;text-align:center}
+  .hero h1{font-size:clamp(34px,6vw,58px);color:var(--ink)}
+  .hero .sub{max-width:640px;margin:18px auto 0;font-size:19px;color:var(--ink-soft)}
+  .hero .rune{display:inline-block;margin-top:28px}
+
+  section{padding:60px 0}
+  .sec-title{font-size:clamp(26px,4vw,38px);margin-bottom:10px}
+  .sec-sub{color:var(--ink-soft);max-width:700px;margin-bottom:36px}
+
+  .arc{display:grid;grid-template-columns:110px 1fr;gap:24px;padding:28px 0;border-top:2px dashed var(--gold)}
+  .arc:last-of-type{border-bottom:2px dashed var(--gold)}
+  .arc-num{font-family:Georgia,serif;font-size:56px;color:var(--gold);text-align:center;line-height:1.1}
+  .arc-num small{display:block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft)}
+  .arc h3{font-size:24px;margin-bottom:8px}
+  .arc p{color:var(--ink-soft)}
+  .arc .era{display:inline-block;background:var(--grass);color:#fff;font-size:13px;padding:3px 12px;border-radius:20px;margin-bottom:10px;letter-spacing:.5px}
+
+  #characters{background:linear-gradient(180deg,var(--paper) 0%,#f3e7c3 100%)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .card{background:#fff;border:1px solid #e8d9a8;border-radius:12px;padding:24px;transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(58,46,26,.14)}
+  .card .icon{width:64px;height:64px;border-radius:50%;background:var(--wheat-light);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .card h3{font-size:20px;margin-bottom:2px}
+  .card .role{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .card p{font-size:15px;color:var(--ink-soft)}
+
+  #themes{background:var(--grass-dark);color:#f4ecd7}
+  #themes .sec-title{color:var(--wheat-light)}
+  #themes .sec-sub{color:#d9d0b3}
+  .themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .theme{border-left:4px solid var(--wheat);padding:6px 0 6px 18px}
+  .theme h3{color:var(--wheat);font-size:19px;margin-bottom:6px}
+  .theme p{font-size:15px;color:#e8dfc4}
+
+  footer{background:var(--ink);color:#cbbfa4;text-align:center;padding:28px 20px;font-size:14px}
+  footer .rune-line{color:var(--wheat);letter-spacing:6px;margin-bottom:8px}
+
+  .fade{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .fade.show{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+
+  @media (max-width:640px){
+    .arc{grid-template-columns:1fr}
+    .arc-num{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top">Сага о Винланде</a>
+    <nav>
+      <a href="#plot">Сюжет</a>
+      <a href="#characters">Персонажи</a>
+      <a href="#themes">Темы</a>
+    </nav>
+  </div>
+</header>
+
+<div class="banner" id="top" role="img" aria-label="Баннер"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Сага о Винланде</h1>
+    <p class="sub">История Торфина Кярсевни — мальчика, выросшего среди войны, чтобы однажды стать человеком, который отказался от меча. Эпоха викингов, XI век: Дания, Англия и земля, которой ещё нет ни на одной карте.</p>
+    <span class="rune">
+      <svg width="220" height="46" viewBox="0 0 220 46" fill="none" aria-hidden="true">
+        <path d="M10 23h30 M18 10l-8 13 8 13 M28 10l8 13-8 13" stroke="#3f6b34" stroke-width="3" stroke-linecap="round"/>
+        <path d="M78 8l10 30 10-30 M108 8v30 M98 23h20 M138 8h20l-20 30h20 M178 8l14 30 14-30" stroke="#3f6b34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </div>
+</section>
+
+<section id="plot">
+  <div class="wrap">
+    <h2 class="sec-title fade">Сюжет</h2>
+    <p class="sec-sub fade">Манга Макото Юкимуры и её экранизация делят историю на две большие части: сначала «путь воина», затем — «путь купца». Один и тот же герой проживает обе, и это два разных человека.</p>
+
+    <div class="arc fade">
+      <div class="arc-num">I<small>арка</small></div>
+      <div>
+        <span class="era">Путь воина</span>
+        <h3>Сын великого воина</h3>
+        <p>Торс Сноррассон — легендарный йомсвикинг, вышедший на покой ради семьи в Исландии. Наемники во главе с хитроумным Аскеладдом выманивают его обратно на войну, и Торс гибнет, защищая сына и строившийся корабль. Юный Торфин, поклявшийся отомстить, оставляет мать и следует за убийцей отца — не из любви, а ради дня, когда он сможет вызвать Аскеладда на поединок.</p>
+      </div>
+    </div>
+
+    <div class="arc fade">
+      <div class="arc-num">II<small>арка</small></div>
+      <div>
+        <span class="era">Путь воина</span>
+        <h3>Меч Аскеладда и принц Кнут</h3>
+        <p>Годы Торфин проводит на войнах — при Мэлдоне, в осадах Англии, между данами и англичанами. Аскеладд, будучи на самом деле датским принцем, плетёт интригу за престолом Дании и продвигает Кнута — застенчивого сына короля Свена. Встреча Торфина и Кнута, двух наследников войны, становится точкой перелома. В финале арки Аскеладд, жертвуя собой, даёт Кнуту силу занять трон, а Торфин теряет и месть, и смысл жизни.</p>
+      </div>
+    </div>
+
+    <div class="arc fade">
+      <div class="arc-num">III<small>арка</small></div>
+      <div>
+        <span class="era">Путь купца</span>
+        <h3>Раб на ферме</h3>
+        <p>Побитый и проданный в рабство Торфин попадает на ферму Кетиля в Англии. Здесь, пашущий землю рядом с другом Эйнаром, он впервые учится тому, чего война не знала: зарабатывать трудом, прощать и защищать без меча. Выкупив свою свободу ценой жизни друга Кетиля, Торфин покидает ферму уже другим человеком — с обетом не поднимать оружие.</p>
+      </div>
+    </div>
+
+    <div class="arc fade">
+      <div class="arc-num">IV<small>арка</small></div>
+      <div>
+        <span class="era">Путь купца</span>
+        <h3>Дорога к Винланду</h3>
+        <p>Торфин собирает команду и отправляется в Гренландию — спасти родные земли от набегов, а затем и в Исландию, за мечтой своего отца: земле без мечей и рабства, где людям не нужно воевать. Датский король Кнут, теперь правитель великой империи, то и дело пересекается с ним на этом пути. Финал истории — не про победу над врагом, а про то, стоит ли мечта мира настоящих жертв.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="characters">
+  <div class="wrap">
+    <h2 class="sec-title fade">Персонажи</h2>
+    <p class="sec-sub fade">Главная ось истории — не сражения, а то, как люди меняются в войне и рядом друг с другом.</p>
+
+    <div class="cards">
+      <div class="card fade">
+        <div class="icon"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="12" stroke="#c9922a" stroke-width="2.5"/><path d="M17 5v24M5 17h24" stroke="#c9922a" stroke-width="2.5"/></svg></div>
+        <h3>Торфин Кярсевни</h3>
+        <div class="role">Главный герой</div>
+        <p>Сын Торса, выросший мстителем с острым умом и холодным взглядом. Его путь — от юного убийцы в войске Аскеладда до человека, давшего обет не убивать, и мечтателя, ведущего людей к Винланду.</p>
+      </div>
+      <div class="card fade">
+        <div class="icon"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M6 28L20 6l8 8L10 30z" stroke="#c9922a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 18l8 8" stroke="#c9922a" stroke-width="2.5"/></svg></div>
+        <h3>Аскеладд</h3>
+        <div class="role">Наемник, антигерой</div>
+        <p>Умный, жестокий и непредсказуемый вождь отряда. Сын датской принцессы, играющий свою партию за престол. Наставник и главный враг Торфина в одной жизни, а в другой — человек, готовый умереть за свой идеал сильного короля.</p>
+      </div>
+      <div class="card fade">
+        <div class="icon"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M4 20c0-8 6-13 13-13s13 5 13 13H4z" stroke="#c9922a" stroke-width="2.5"/><path d="M9 20l4-8M17 20V9M25 20l-4-8" stroke="#c9922a" stroke-width="2.5"/></svg></div>
+        <h3>Торс Сноррассон</h3>
+        <div class="role">Отец Торфина</div>
+        <p>Легендарный йомсвикинг, отказавшийся от войны ради семьи. Его смерть — толчок всей истории, а его слова «у настоящего воина нет меча» — тот стержень, вокруг которого Торфин будет строить новую жизнь.</p>
+      </div>
+      <div class="card fade">
+        <div class="icon"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M6 26h22M8 26V14l9-7 9 7v12" stroke="#c9922a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 26v-7h6v7" stroke="#c9922a" stroke-width="2.5"/></svg></div>
+        <h3>Эйнар</h3>
+        <div class="role">Раб на ферме Кетиля</div>
+        <p>Английский крестьянин, потерявший всё в набегах викингов. Становится первым настоящим другом Торфина и тем, кто учит его ценить труд, землю и свободу сильнее мести.</p>
+      </div>
+      <div class="card fade">
+        <div class="icon"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M5 26h24M8 22c0-7 4-12 9-12s9 5 9 12" stroke="#c9922a" stroke-width="2.5" stroke-linecap="round"/><circle cx="17" cy="10" r="3" stroke="#c9922a" stroke-width="2.5"/></svg></div>
+        <h3>Кнут</h3>
+        <div class="role">Принц, будущий король</div>
+        <p>Кроткий сын короля Свена, которого мать-королева жёстко ломает ради власти. Его превращение в жестокого правителя проходит рядом с Торфином — и оба понимают, что стали мечами друг друга.</p>
+      </div>
+      <div class="card fade">
+        <div class="icon"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="14" r="5" stroke="#c9922a" stroke-width="2.5"/><path d="M7 28c1-6 5-9 10-9s9 3 10 9" stroke="#c9922a" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <h3>Гудрид</h3>
+        <div class="role">Путешественница</div>
+        <p>Девушка из Исландии, выросшая без отца и мечтающая увидеть мир. Её энергия и упрямство делают её важным членом команды Торфина — и ещё одной причиной довести дело до Винланда.</p>
+      </div>
+      <div class="card fade">
+        <div class="icon"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 4l4 9h9l-7 6 3 10-9-6-9 6 3-10-7-6h9z" stroke="#c9922a" stroke-width="2.5" stroke-linejoin="round"/></svg></div>
+        <h3>Торгримм Высокий</h3>
+        <div class="role">Вождь датской дружины</div>
+        <p>Гигант и старый товарищ Торса, обожающий битву больше всего на свете. В отличие от Аскеладда, он не интриган — он просто воин, и эта прямота делает его одновременно опасным и честным.</p>
+      </div>
+      <div class="card fade">
+        <div class="icon"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M5 22c6-2 8-7 12-7s6 5 12 7M5 12c6 2 8 7 12 7s6-5 12-7" stroke="#c9922a" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <h3>Асгерд</h3>
+        <div class="role">Мать Торфина</div>
+        <p>Жена Торса и дочь вождя в Исландии. Хранит семью и память об отце, но её ждёт и своя боль — борьба за то, чтобы сыновья не повторили путь войны, из которого однажды не вернётся их отец.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="themes">
+  <div class="wrap">
+    <h2 class="sec-title fade">О чём эта сага</h2>
+    <p class="sec-sub fade">Историческая точность и философия в одном флаконе: викинги у Юкимуры — не романтика, а тяжёлая правда эпохи.</p>
+    <div class="themes">
+      <div class="theme fade"><h3>Насилие и его цена</h3><p>Каждое убийство и каждый меч в истории имеют свою цену. Торфин несёт эту цену на себе — от первого убийства до полного отказа от оружия.</p></div>
+      <div class="theme fade"><h3>Настоящий воин</h3><p>Отец Торфина говорил: «У настоящего воина нет меча». Вся сага — попытка Торфина понять, что эти слова значили.</p></div>
+      <div class="theme fade"><h3>Земля без войны</h3><p>Винланд — это не место на карте, а идея: земля, где люди живут свободно и не дерутся. Это делает финал саги поэзией, а не битвой.</p></div>
+      <div class="theme fade"><h3>Взросление через боль</h3><p>Каждый ключевой персонаж проходит через потерю. Сага не обещает лёгких путей, но показывает, что и после самых тяжёлых потерь можно начать заново.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rune-line">ᛋ ᚨ ᚷ ᚨ</div>
+  <p>Сага о Винланде · манга Макото Юкимуры · аниме-адаптация студии MAPPA (первый сезон, 2019)</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); obs.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
